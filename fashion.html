@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPHTA FASHION STORE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #f5b400;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #171717, #67451e);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero button {
+    background: #f5b400;
+    border: none;
+    padding: 14px 28px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+section {
+    padding: 40px 20px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.product {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.product img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 15px;
+}
+
+.product p {
+    color: #a36d00;
+    font-weight: bold;
+    margin: 10px;
+}
+
+.product button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.product button:hover {
+    background: #f5b400;
+    color: black;
+}
+
+.form-box, .cart-box {
+    background: white;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-box button, .cart-box button {
+    width: 100%;
+    padding: 13px;
+    background: #111;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+}
+
+#cartItems p {
+    margin: 12px 0;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+    }
+    .hero h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>EPHTA FASHION</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#clothes">Clothes</a>
+        <a href="#shoes">Shoes</a>
+        <a href="#cart">Cart 🛒</a>
+        <a href="#register">Register</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h2>WELCOME TO EPHTA FASHION</h2>
+    <p>Discover Your Style. Wear Your Confidence.</p>
+    <button onclick="document.getElementById('clothes').scrollIntoView()">
+        SHOP NOW
+    </button>
+</div>
+
+<section id="clothes">
+    <h2 class="section-title">👕 OUR CLOTHES</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt="T-shirt">
+            <h3>Classic T-Shirt</h3>
+            <p>15,000 RWF</p>
+            <button onclick="addToCart('Classic T-Shirt',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600" alt="Jeans">
+            <h3>Fashion Jeans</h3>
+            <p>25,000 RWF</p>
+            <button onclick="addToCart('Fashion Jeans',25000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600" alt="Jacket">
+            <h3>Fashion Jacket</h3>
+            <p>35,000 RWF</p>
+            <button onclick="addToCart('Fashion Jacket',35000)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="shoes">
+    <h2 class="section-title">👟 OUR SHOES</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Sneakers">
+            <h3>Sport Sneakers</h3>
+            <p>40,000 RWF</p>
+            <button onclick="addToCart('Sport Sneakers',40000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600" alt="Shoes">
+            <h3>Classic Shoes</h3>
+            <p>30,000 RWF</p>
+            <button onclick="addToCart('Classic Shoes',30000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600" alt="Running shoes">
+            <h3>Running Shoes</h3>
+            <p>45,000 RWF</p>
+            <button onclick="addToCart('Running Shoes',45000)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="cart">
+    <h2 class="section-title">🛒 YOUR SHOPPING CART</h2>
+
+    <div class="cart-box">
+        <div id="cartItems">Your cart is empty.</div>
+        <h3 id="total">Total: 0 RWF</h3>
+        <button onclick="checkout()">Proceed to Order</button>
+    </div>
+</section>
+
+<section id="register">
+    <h2 class="section-title">👤 CUSTOMER REGISTRATION</h2>
+
+    <div class="form-box">
+        <form onsubmit="registerCustomer(event)">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="tel" id="phone" placeholder="Phone Number" required>
+            <input type="text" id="address" placeholder="Delivery Address" required>
+            <input type="password" id="password" placeholder="Create Password" minlength="8" required>
+
+            <button type="submit">CREATE ACCOUNT</button>
+        </form>
+    </div>
+</section>
+
+<section id="order">
+    <h2 class="section-title">📦 PLACE YOUR ORDER</h2>
+
+    <div class="form-box">
+        <form onsubmit="placeOrder(event)">
+            <input type="text" id="orderName" placeholder="Customer Name" required>
+            <input type="tel" id="orderPhone" placeholder="Phone Number" required>
+            <textarea id="orderAddress" placeholder="Delivery Address" required></textarea>
+
+            <select id="payment" required>
+                <option value="">Select Payment Method</option>
+                <option>Cash on Delivery</option>
+                <option>Mobile Money (Payment arranged separately)</option>
+            </select>
+
+            <button type="submit">SUBMIT ORDER</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h2>EPHTA FASHION STORE</h2>
+    <p>Quality Clothes and Shoes at Affordable Prices.</p>
+    <p>© 2026 EPHTA FASHION. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    let items = document.getElementById("cartItems");
+    let total = 0;
+
+    if(cart.length === 0) {
+        items.innerHTML = "Your cart is empty.";
+    } else {
+        items.innerHTML = "";
+
+        cart.forEach((item, index) => {
+            total += item.price;
+
+            items.innerHTML += `
+                <p>
+                    ${item.name} - ${item.price.toLocaleString()} RWF
+                    <button onclick="removeItem(${index})">Remove</button>
+                </p>
+            `;
+        });
+    }
+
+    document.getElementById("total").innerText =
+        "Total: " + total.toLocaleString() + " RWF";
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    document.getElementById("order").scrollIntoView();
+}
+
+function registerCustomer(event) {
+    event.preventDefault();
+    alert("Registration form completed! Connect a secure backend to create your account.");
+}
+
+function placeOrder(event) {
+    event.preventDefault();
+
+    if(cart.length === 0) {
+        alert("Please add products to your cart first!");
+        return;
+    }
+
+    let customer = document.getElementById("orderName").value;
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    alert("Thank you " + customer +
+          "! Your order request is ready. Total: " +
+          total.toLocaleString() + " RWF");
+
+    cart = [];
+    updateCart();
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
